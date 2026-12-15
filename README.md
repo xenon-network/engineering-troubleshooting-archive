@@ -22,11 +22,28 @@ tested approaches, limitations, and lessons learned.
 
 ## Case Index
 
+### Windows
+
 | ID | Investigation | Area | Status |
 |----|--------------|------|--------|
-| 001 | Windows Defender Firewall Service Failure | Windows | Unresolved |
-| 002 | Remote LAN Access via Overlay Network | Networking | In Progress |
-| 003 | HDD Imaging and USB Storage Errors | Hardware | To Be Documented |
+| 001 | [Windows Defender Firewall Service Failure](windows/case-001-firewall-recovery/) | Windows | Resolved (OS reinstall) |
+| 002 | [Windows Recovery Blocked by Storage Failures and Boot Media Problems](windows/case-002-windows-recovery-storage/) | Hardware | Resolved |
+| 003 | [Cross-Platform Remote Access and File Sharing Between Windows and Ubuntu](windows/case-003-cross-platform-remote-access/) | Networking | Resolved |
+| 004 | [ZeroTier Remote Access to a Home LAN: Windows Subnet Routing Troubleshooting](windows/case-004-zerotier-subnet-routing/) | Networking | Unresolved |
+| 005 | [Home Network Design and VLAN Configuration in Cisco Packet Tracer](windows/case-005-packet-tracer-home-network/) | Networking | TBD |
+| 006 | [Home Router Security Hardening and Exposure Assessment](windows/case-006-home-router-security-hardening/) | Networking | TBD |
+| 007 | [Netmiko Network Automation: Connection Failures and Simulator Limitations](windows/case-007-netmiko-packet-tracer-connectivity/) | Networking | TBD |
+| 008 | [Windows User Accounts and NTFS Permissions](windows/case-008-windows-user-accounts-ntfs-permissions/) | Windows | Partially resolved |
+| 009 | [WSL, VS Code, and C++ Development Environment](windows/case-009-wsl-vscode-cpp-development-environment/) | Windows | TBD |
+| 010 | [Remote Access Solutions Under Network Restrictions](windows/case-010-remote-access-under-network-restrictions/) | Networking | Unresolved |
+| 011 | [DLNA Home Media Server Security and Network Exposure](windows/case-011-dlna-home-media-server-security/) | Networking | TBD |
+| 012 | [Android USB Reverse Tethering (Windows 11 + Redmi 9)](windows/case-012-android-usb-reverse-tethering/) | Networking | Unresolved |
+
+### Linux
+
+| ID | Investigation | Area | Status |
+|----|--------------|------|--------|
+| 001 | [Home Network Performance Troubleshooting](linux/case-001-home-network-performance-troubleshooting/) | Networking | TBD |
 
 ## Documentation Principles
 

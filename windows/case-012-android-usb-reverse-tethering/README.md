@@ -1,4 +1,6 @@
-# Reverse USB Tethering (PC → Android) on Windows 11 and Redmi 9: Investigation Log
+# Case 012: Reverse USB Tethering
+
+## Investigation Date: 09-10.08.2026
 
 *Why a phone could not get Internet from a wired PC over a USB cable, and why the usual workaround could not even be installed.*
 
