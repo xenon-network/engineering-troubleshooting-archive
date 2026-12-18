@@ -73,7 +73,7 @@ During tests: phone Wi-Fi OFF, phone mobile data OFF, test page opened in Firefo
 
 ## Evidence collected
 
-The archive holds one chat export (with pasted console output) and 20 screenshots. The screenshots are described here but not embedded, because several contain hardware identifiers.
+The source material is a chat export with pasted console output (not published) and 20 screenshots, published in [`evidence/`](evidence/). Hardware identifiers (MAC and IPv6 addresses, LAN addresses) and the wired adapter’s traffic total are covered by black boxes.
 
 ### Windows-side screenshots (8)
 
@@ -88,9 +88,56 @@ The archive holds one chat export (with pasted console output) and 20 screenshot
 | `unidentified_network.jpg` | Phone adapter: ICS default 192.168.137.1/24, no gateway, 425 Mbps, in-box driver 10.0.26100.1 (MAC withheld) | PC side configured the way ICS designs it |
 | `unidentified_network2.jpg` | Phone adapter with a manual address in the router’s subnet; gateway and DNS set to the PC’s own LAN address (addresses generalized) | The investigator’s own addressing experiment |
 
+Screenshots, in the same order as the table:
+
+![Settings, Network & internet: only the wired adapter is listed, connected, Private profile](evidence/Windows_preferences.jpg)
+
+![Wired adapter properties with only the Networking tab and no Sharing tab](evidence/ethernet_properties.jpg)
+
+![Network Connections: wired adapter Network, Shared; Ethernet 2 an unidentified network on a Remote NDIS adapter](evidence/network_connections.jpg)
+
+![Settings: wired adapter connected on a Private network; Ethernet 2 on a Public network with no internet and under 1 MB of data in 30 days](evidence/network_internet.jpg)
+
+![Settings: wired adapter now on a Public network; Ethernet 2 still without internet](evidence/network_internet2.jpg)
+
+![Wired adapter details: Private profile, automatic DHCP, 1 Gbps link, addresses covered](evidence/private_network.jpg)
+
+![Phone adapter on the PC: ICS default address 192.168.137.1, mask 255.255.255.0, no gateway, Remote NDIS driver, IPv6 and MAC covered](evidence/unidentified_network.jpg)
+
+![Phone adapter with a manual address in the router subnet and the PC LAN address as gateway and DNS, values covered](evidence/unidentified_network2.jpg)
+
 ### Phone-side screenshots (12)
 
 `developer_options.jpg` and `developer_options2.jpg` … `developer_options12.jpg` capture the **entire** Developer options page, scrolled from top to bottom (the unnumbered file is the bottom of the page). They were taken at 20:42–20:43 to show exactly which switches exist and what state they were in. The relevant states are listed in [Appendix B](#appendix-b-developer-options-inventory).
+
+<details>
+<summary>All 12 phone screenshots, in scroll order (top to bottom)</summary>
+
+![Developer options, top of the page: Developer options on, OEM unlocking off](evidence/developer_options2.jpg)
+
+![Developer options: USB debugging on, Install via USB off](evidence/developer_options3.jpg)
+
+![Developer options: USB debugging (Security settings) off, Verify apps over USB on](evidence/developer_options4.jpg)
+
+![Developer options: logger settings, feature flags, start of the Networking section](evidence/developer_options5.jpg)
+
+![Developer options: Wi-Fi options, tethering hardware acceleration on, default USB configuration](evidence/developer_options6.jpg)
+
+![Developer options: Bluetooth audio options](evidence/developer_options7.jpg)
+
+![Developer options: input and drawing options](evidence/developer_options8.jpg)
+
+![Developer options: animation scales, display cutout, hardware accelerated rendering](evidence/developer_options9.jpg)
+
+![Developer options: rendering, media and monitoring options](evidence/developer_options10.jpg)
+
+![Developer options: power monitor and app options](evidence/developer_options11.jpg)
+
+![Developer options: app options down to Bubbles](evidence/developer_options12.jpg)
+
+![Developer options, bottom of the page: autofill, theming, high-risk features notice](evidence/developer_options.jpg)
+
+</details>
 
 ### Attachments referenced but not in the archive
 
@@ -176,7 +223,7 @@ The investigator then re-prioritized explicitly: **fix the APK installation fail
 4. **The install block is a policy gate, not a transfer problem (observed).** `adb push` worked and all 23,904 bytes were streamed in session mode. Only the commit step was refused, so the ADB link, authorization and storage are fine.
 5. **The block is specific to sideloading (observed).** Shizuku installed from Google Play without error, while Firefox and Package Installer held the “unknown apps” permission and local installs still failed. SAI reported a MIUI verification failure for every APK, which puts a MIUI verifier or security layer in the path.
 6. **The block outlived the obvious fixes (reported).** Wiping the Security app’s data, a factory reset, enabling both MIUI switches, pausing Play Protect and switching off verifier settings did not lift it.
-7. **Switch state is unreliable or was misremembered (observed).** In the 20:42 screenshots both “Install via USB” and “USB debugging (Security settings)” are **Off**, although the investigator had stated that the former was enabled earlier. A reset or the Security app data wipe may have reverted them (unverified; the log does not say whether the screenshots predate the factory reset).
+7. **Switch state is unreliable or was misremembered (observed).** In the 20:42 screenshots both “Install via USB” and “USB debugging (Security settings)” are **Off** ([`developer_options3.jpg`](evidence/developer_options3.jpg), [`developer_options4.jpg`](evidence/developer_options4.jpg)), although the investigator had stated that the former was enabled earlier. A reset or the Security app data wipe may have reverted them (unverified; the log does not say whether the screenshots predate the factory reset).
 8. **The same error class is known for Gnirehtet on Redmi phones (background).** A public Gnirehtet issue reports the identical failure on a Redmi device, and community answers tie it to MIUI’s “Install via USB” gate, which is reported to need a signed-in Mi account and connectivity. Here the failure persisted even after the switches were reportedly enabled, so another cause may be involved.
 9. **Shell-level access is obtainable (observed).** The Shizuku service started through ADB, so ADB access is not the obstacle. The specific Shizuku-based installs tried still failed or aborted.
 
@@ -226,13 +273,13 @@ Removed or generalized before publishing:
 
 - the phone’s ADB serial number
 - local folder names and user-specific paths (shown as `platform-tools>`)
-- MAC addresses and IPv6 link-local addresses (screenshots are not embedded)
+- MAC addresses and IPv6 link-local addresses (covered by black boxes in the published screenshots)
 - router and PC LAN addresses (shown as `192.168.1.x`); Windows’ own ICS default `192.168.137.x` is kept because it is not specific to this setup
 - the ADB install-session ID and the random install path of the Shizuku app
-- the monthly traffic total of the wired adapter
+- the monthly traffic total of the wired adapter (also covered in the screenshots)
 - the name of the app store used in the install tests
 
-No account names, e-mail addresses or phone numbers appear in the source material.
+No account names, e-mail addresses or phone numbers appear in the source material. The screenshots in `evidence/` are copies with sensitive values covered by solid black boxes; the original, unredacted images are not published.
 
 ## References
 
@@ -364,3 +411,5 @@ States as captured in the 12 phone screenshots (20:42–20:43). The log does not
 | Notify about high-risk features | On |
 | Reset to default values (Autofill section) | Present |
 | Turn on MIUI optimization | **Not present** in any of the 12 screenshots |
+
+Proof for the two Off switches: [Install via USB](evidence/developer_options3.jpg) and [USB debugging (Security settings)](evidence/developer_options4.jpg).
