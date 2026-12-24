@@ -30,7 +30,7 @@ tested approaches, limitations, and lessons learned.
 | 002 | [Windows Recovery Blocked by Storage Failures and Boot Media Problems](windows/case-002-windows-recovery-storage/) | Hardware | Resolved |
 | 003 | [Cross-Platform Remote Access and File Sharing Between Windows and Ubuntu](windows/case-003-cross-platform-remote-access/) | Networking | Resolved |
 | 004 | [ZeroTier Remote Access to a Home LAN: Windows Subnet Routing Troubleshooting](windows/case-004-zerotier-subnet-routing/) | Networking | Unresolved |
-| 005 | [Home Network Design and VLAN Configuration in Cisco Packet Tracer](windows/case-005-packet-tracer-home-network/) | Networking | TBD |
+| 005 | [Home Network Design and VLAN Configuration in Cisco Packet Tracer](windows/case-005-packet-tracer-home-network/) | Networking | Partially completed |
 | 006 | [Home Router Security Hardening and Exposure Assessment](windows/case-006-home-router-security-hardening/) | Networking | TBD |
 | 007 | [Netmiko Network Automation: Connection Failures and Simulator Limitations](windows/case-007-netmiko-packet-tracer-connectivity/) | Networking | TBD |
 | 008 | [Windows User Accounts and NTFS Permissions](windows/case-008-windows-user-accounts-ntfs-permissions/) | Windows | Partially resolved |
