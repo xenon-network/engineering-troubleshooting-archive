@@ -47,6 +47,12 @@ tested approaches, limitations, and lessons learned.
 | 002 | [Removing Snap on Ubuntu 24.04: A Stuck Removal and a Firefox Profile That Did Not Move](linux/case-002-stuck-removal-firefox-profile/) | Linux | Partially resolved |
 | 003 | [SSD Swap on an Aspire E1-531: Old-Disk Access, Installer Boot and Data Restore](linux/case-003-ssd-swap-installer-boot-data-restore/) | Hardware | Resolved |
 
+### Lubuntu
+
+| ID | Investigation | Area | Status |
+|----|--------------|------|--------|
+| 001 | [Legacy IDE Drive on a USB Adapter as a Lubuntu Installer](lubuntu/case-001-legacy-IDE-drive-USB-adapter-Lubuntu-installer/) | Hardware | Partially resolved |
+
 ## Documentation Principles
 
 Each investigation attempts to document:
