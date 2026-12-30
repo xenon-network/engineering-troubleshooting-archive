@@ -44,6 +44,7 @@ tested approaches, limitations, and lessons learned.
 | ID | Investigation | Area | Status |
 |----|--------------|------|--------|
 | 001 | [Home Network Performance Troubleshooting](linux/case-001-home-network-performance-troubleshooting/) | Networking | TBD |
+| 002 | [Removing Snap on Ubuntu 24.04: A Stuck Removal and a Firefox Profile That Did Not Move](linux/case-002-stuck-removal-firefox-profile/) | Linux | Partially resolved |
 
 ## Documentation Principles
 
