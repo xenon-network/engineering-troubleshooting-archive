@@ -45,6 +45,7 @@ tested approaches, limitations, and lessons learned.
 |----|--------------|------|--------|
 | 001 | [Home Network Performance Troubleshooting](linux/case-001-home-network-performance-troubleshooting/) | Networking | TBD |
 | 002 | [Removing Snap on Ubuntu 24.04: A Stuck Removal and a Firefox Profile That Did Not Move](linux/case-002-stuck-removal-firefox-profile/) | Linux | Partially resolved |
+| 003 | [SSD Swap on an Aspire E1-531: Old-Disk Access, Installer Boot and Data Restore](linux/case-003-ssd-swap-installer-boot-data-restore/) | Hardware | Resolved |
 
 ## Documentation Principles
 
