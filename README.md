@@ -36,7 +36,7 @@ tested approaches, limitations, and lessons learned.
 | 008 | [Windows User Accounts and NTFS Permissions](windows/case-008-windows-user-accounts-ntfs-permissions/) | Windows | Partially resolved |
 | 009 | [WSL, VS Code, and C++ Development Environment](windows/case-009-wsl-vscode-cpp-development-environment/) | Windows | TBD |
 | 010 | [Remote Access Solutions Under Network Restrictions](windows/case-010-remote-access-under-network-restrictions/) | Networking | Unresolved |
-| 011 | [DLNA Home Media Server Security and Network Exposure](windows/case-011-dlna-home-media-server-security/) | Networking | TBD |
+| 011 | [DLNA Home Media Server Security and Network Exposure](windows/case-011-dlna-home-media-server-security/) | Networking | Partially resolved |
 | 012 | [Android USB Reverse Tethering (Windows 11 + Redmi 9)](windows/case-012-android-usb-reverse-tethering/) | Networking | Unresolved |
 
 ### Linux
