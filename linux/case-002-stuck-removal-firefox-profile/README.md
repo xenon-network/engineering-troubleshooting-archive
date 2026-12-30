@@ -71,7 +71,7 @@ The dock then filled with mounted volumes. After the suggested cleanup (unmount,
 
 ![File manager error copying the lock file to an SMB share, symlinks not supported by backend, address and share name redacted](evidence/error_while_copying_lock.jpg)
 
-**9. Cleanup script, Bluetooth, autostart.** `log` `~/clean_system.sh` (Firefox cache removal, `sudo apt autoremove`, `sudo journalctl --vacuum-time=7d`) ran by hand and freed 0 B of journals, after `chmod` had first failed with `Operation not permitted`. A crontab line starts it on Mondays at 12:00. `rfkill list` showed only wireless LAN entries and `lsusb` no Bluetooth device. `screenshot` `picom` and Blueman were still in the autostart list; `picom` also ran in the LXQt session of [Lubuntu Case 001](../../lubuntu/case-001-ide-drive-usb-adapter/).
+**9. Cleanup script, Bluetooth, autostart.** `log` `~/clean_system.sh` (Firefox cache removal, `sudo apt autoremove`, `sudo journalctl --vacuum-time=7d`) ran by hand and freed 0 B of journals, after `chmod` had first failed with `Operation not permitted`. A crontab line starts it on Mondays at 12:00. `rfkill list` showed only wireless LAN entries and `lsusb` no Bluetooth device. `screenshot` `picom` and Blueman were still in the autostart list; `picom` also ran in the LXQt session of [Lubuntu Case 001](../../lubuntu/case-001-legacy-IDE-drive-USB-adapter-Lubuntu-installer/).
 
 ![Startup Applications list with Blueman Applet, picom and SSH Key Agent enabled](evidence/additonal_startup_programs.jpg)
 
@@ -81,7 +81,7 @@ The dock then filled with mounted volumes. After the suggested cleanup (unmount,
 
 `AI` Stating that the investigator was on X11, the assistant had `/etc/X11/xorg.conf.d/20-intel.conf` created. `log` The file collected three `Device` sections; a Wayland session does not read it. `reported` The deciding observation: the lag occurred only when typing directly into the chat input box, and nowhere else. Workaround: write the query in a text file and paste it.
 
-**11. Disk health.** `log` On 18.05 the HDD passed SMART with no reallocated or pending sectors and no logged errors. It showed 1,683,508 load cycles in 20,232 power-on hours, about 83 per hour. Western Digital rates the Scorpio Blue for 600,000 load/unload cycles. `AI` The assistant blamed the lag on head parking and saw an SSD as the only further speed-up. The swap is [Case 003](../case-003-ssd-swap-recovery-restore/).
+**11. Disk health.** `log` On 18.05 the HDD passed SMART with no reallocated or pending sectors and no logged errors. It showed 1,683,508 load cycles in 20,232 power-on hours, about 83 per hour. Western Digital rates the Scorpio Blue for 600,000 load/unload cycles. `AI` The assistant blamed the lag on head parking and saw an SSD as the only further speed-up. The swap is [Case 003](../case-003-ssd-swap-installer-boot-data-restore/).
 
 ## Key outputs
 

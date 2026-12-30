@@ -129,4 +129,4 @@ Disk /dev/sdb - 40 GB / 37 GiB - CHS 38166 64 32
 - What made the disk appear between the two `lsblk` runs: the 12 V supply, reseating, the ON/OFF switch or another USB port?
 - Do the FAT32 and `casper-rw` partitions hold readable files? No listing was recorded before the image write was attempted.
 
-The same Seagate was reused as a boot disk a month later: see [Linux Case 003](../../linux/case-003-ssd-swap-recovery-restore/).
+The same Seagate was reused as a boot disk a month later: see [Linux Case 003](../../linux/case-003-ssd-swap-installer-boot-data-restore/).
