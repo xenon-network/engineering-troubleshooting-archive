@@ -1,7 +1,8 @@
 # Case 011: DLNA Home Media Server Security and Network Exposure
 
-## Investigation Date: April 2026
+## Investigation Date: April 2026 and 31.05.2026
 
+**Status:** Partially resolved
 
 ## Overview
 
@@ -11,26 +12,44 @@ The investigation focused on DLNA/UPnP media discovery and streaming, HTTP manag
 
 The main objective was to retain local media streaming functionality while removing unnecessary external network exposure.
 
+A second session on 31.05.2026 began when a film could not be sent to the TV. Its screenshots show that HMS used port 45397 rather than 8080, was set to add and allow every new device, and held the TV twice, once for each of two LAN subnets. Whether the proposed fix worked is not recorded.
+
+## Hypotheses and Verdicts
+
+| Hypothesis | Origin | Test by the investigator | Verdict | Evidence |
+|---|---|---|---|---|
+| Port 8080, forwarded on the router, is the HMS port | April write-up | Server settings opened | Not confirmed: HMS showed port 45397 | Section 1 |
+| HMS access control limits which LAN devices can use it | Open item of the April write-up | Device and server settings opened | Not as configured: new devices are added and allowed, and the network list is empty | Section 1, step 4 |
+| HMS is bound to the wrong network adapter | AI | Server log captured | Not supported: it starts on the LAN address, and also on a VirtualBox adapter | Step 2 |
+| HMS 6.03 has a network interface selector | AI, in three places | Tabs opened | Not found on any tab opened | Step 2 |
+| Rescanning the media catalogs will help | Investigator | Rescan run | Refuted (reported) | Step 3 |
+| The router switches its LAN between the `.0` and `.1` subnets | Investigator | Device list read | Confirmed: devices are listed in both, the TV once in each | Step 4 |
+| The grey TV row means HMS has blocked the TV | AI | None; rows compared (`analysis`) | Not supported: every unselected row is grey, the PC's own included | Step 4 |
+| The two TV addresses conflict with each other | Investigator | MAC addresses compared | Refuted: one TV, one MAC address, two subnets | Step 4 |
+| Removing the stale entry will make sending films work | AI | Fix proposed | Unverified: result not recorded | Step 6 |
+
+Evidence tags: `screenshot`, `reported` (the investigator's statement only). `AI` marks a statement by the assistant and `analysis` an inference made while writing.
+
 ## Environment
 
 ### Media Server
 
 - Operating System: Windows
-- Application: Home Media Server (Домашний медиа-сервер)
-- HTTP management interface: TCP port 8080
+- Application: Home Media Server (Домашний медиа-сервер), version 6.03 of 24.03.2023
+- Server port: 45397 (settings read on 31.05.2026); the April write-up records an HTTP management interface on TCP port 8080
 - Media sharing protocols: DLNA / UPnP / HTTP
 
 ### Client Device
 
 - Device: DEXP television
-- Connection: Local home network
+- Connection: Wi-Fi; the PC is on Ethernet, on the same router
 - Media access: DLNA media discovery and streaming
 
 ### Network Infrastructure
 
 - Router: TP-Link Archer C6
-- LAN subnet: `192.168.1.0/24`
-- Windows PC: `WINDOWS_PC_IP`
+- LAN subnet: `192.168.1.0/24`, at times `192.168.0.0/24` (reported)
+- Windows PC: `WINDOWS_PC_IP`; it also has a VirtualBox host-only adapter, `192.168.56.1`
 - TV: `TV_IP`
 - Router management interface: HTTPS
 - Security software: Kaspersky
@@ -44,6 +63,7 @@ The main objective was to retain local media streaming functionality while remov
 - Remove unnecessary internet-facing access to the media server.
 - Understand the difference between local network access and remote internet access.
 - Assess the remaining risks from devices inside the home LAN.
+- Find out why a film could not be sent to the TV (31.05.2026).
 
 ## Initial Configuration
 
@@ -67,36 +87,19 @@ However, remote access to the media server was not required.
 
 ## Investigation
 
-### 1. Understanding DLNA and UPnP
+### 1. Home Media Server Ports and Functionality
 
-DLNA is used to share and stream media between compatible devices on a local network.
+`screenshot` HMS is a UPnP, DLNA and HTTP server:
 
-In this environment:
+![HMS About window showing version 6.03 of 24.03.2023](evidence/hms_about.jpg)
 
-- The Windows PC hosts the media server.
-- The DEXP TV discovers the media server.
-- Media is streamed over the local network.
-- The router provides local network connectivity between devices.
+`screenshot` On 31.05.2026 its server port was 45397, with 45398 for DMR device notifications in Windows service mode. The list of allowed network connections was empty, which the program labels as allowing all:
 
-Local media discovery and streaming do not inherently require a port-forwarding rule from the internet.
+![HMS General server tab with port 45397, notification port 45398 and an empty list of allowed network connections, computer name redacted](evidence/settings_server_parameters.jpg)
 
-The distinction between local network communication and externally forwarded traffic was a central part of the investigation.
+The April write-up gives 8080 as the HTTP interface port. These settings do not confirm it.
 
-### 2. Home Media Server Ports and Functionality
-
-The HMS application configuration indicated support for:
-
-- UPnP
-- DLNA
-- HTTP
-
-The application did not need a built-in port-forwarding feature.
-
-Port forwarding is configured on the router. It redirects incoming traffic from an external network to a device inside the LAN.
-
-The HTTP interface was associated with port 8080, while DLNA/UPnP functionality was used for local media sharing and discovery.
-
-### 3. Reviewing the Port Forwarding Rule
+### 2. Reviewing the Port Forwarding Rule
 
 The existing router rule forwarded port 8080 to the Windows PC.
 
@@ -112,52 +115,50 @@ The Virtual Server / Port Forwarding rule for HMS was deleted.
 
 The objective was to remove unnecessary internet-facing access without disabling local DLNA media streaming.
 
-### 4. Testing the Difference Between Local and External Access
+_Carried over from the April write-up, not re-verified._ [Case 006](../case-006-home-router-security-hardening/) (June 2026) records the removal of this rule as unconfirmed.
 
-The investigation considered the difference between:
+### 3. Session of 31.05.2026: a film could not be sent to the TV
 
-- Local access from the television to the Windows PC.
-- Access from outside the home network through the router.
-- Access to the router's management interface.
-- Access to the HMS HTTP interface.
+**1. The problem.** `reported` A film could not be sent to the DEXP TV, listed by HMS as "Smart TV" with a four-character suffix.
 
-The absence of an internet-facing port-forwarding rule does not mean that the media server becomes inaccessible inside the LAN.
+**2. Looking for a network setting.** `AI` The assistant expected HMS to be bound to the wrong adapter and placed a network interface selector on the General server tab, then on the media resources Scanning tab, then in the top menu. `reported` `screenshot` It was not on the tabs opened.
 
-Local devices can still communicate directly over the home network, subject to host firewall rules and network configuration.
+![HMS Additional server tab with the option to use 0.0.0.0 for UPnP messages unticked and no interface selector](evidence/server_parameters.jpg)
+
+![HMS media resources Scanning tab without any network interface setting](evidence/settings_media_resources.jpg)
+
+`screenshot` The server log shows HMS starting separately on `192.168.56.1` (VirtualBox) and on the LAN address, and one restart later that day on both:
+
+![HMS message log showing the server starting on the VirtualBox and LAN addresses and then restarting](evidence/hms_catalogs.jpg)
+
+**3. Rescan.** `reported` Rescanning the media catalogs did not help.
+
+**4. The device list.** `reported` The router's LAN addresses switch from time to time between `192.168.0.x` and `192.168.1.x`; `.1` was current. `screenshot` HMS held the TV twice, once in each subnet, with one MAC address. "Automatically add new devices" and "Allow access for new devices" were both ticked.
+
+![HMS list of allowed client devices with the TV at two addresses sharing one MAC address, identifiers redacted](evidence/devices_settings.jpg)
+
+`AI` The assistant read the grey TV row as a blocked device and the blue square as a manual block. In the screenshot every unselected row is grey, including the PC's own.
+
+**5. No such checkbox.** `reported` The "Allow access" line the assistant described was not there, and the investigator asked whether the two addresses could conflict.
+
+**6. Identification by MAC address.** `screenshot` The TV's card identified the device by its MAC address:
+
+![HMS client device card set to identify the TV by MAC address, identifiers redacted](evidence/client_device_information.jpg)
+
+`AI` The assistant proposed switching identification to the IP address, deleting the old entry, then switching back. The session ends here.
 
 ## Router Security Review
 
-Several router settings were reviewed as part of the HMS security investigation.
+_Carried over from the April write-up, not re-verified._ The last column compares it with [Case 006](../case-006-home-router-security-hardening/) (June 2026), which reviewed the same router.
 
-### UPnP
-
-UPnP was disabled on the router.
-
-This was an important security measure because UPnP-enabled applications and devices may request automatic port mappings on the router.
-
-Disabling router UPnP prevents automatic port mapping requests from being accepted through that feature.
-
-It does not disable DLNA media discovery and streaming within the local network by itself.
-
-### CWMP
-
-CWMP was disabled.
-
-This management protocol was reviewed as part of the router's external-management and network security configuration.
-
-### AP Isolation
-
-AP Isolation was enabled on both 2.4 GHz and 5 GHz Wi-Fi configurations.
-
-This setting was reviewed in the context of restricting communication between wireless clients.
-
-However, AP Isolation does not necessarily isolate all devices on the LAN from one another, including devices connected through wired Ethernet or other network paths.
-
-### DoS Protection
-
-DoS Protection was configured to Medium for ICMP, UDP, and TCP-SYN protection.
-
-This setting was considered a router-level mitigation rather than direct protection for the HMS application.
+| Setting | April write-up | Case 006 and 31.05 |
+|---|---|---|
+| HMS port forwarding (8080, TCP and UDP) | Deleted | Final removal unconfirmed |
+| Router UPnP | Disabled | Enabled at first; final state unconfirmed |
+| CWMP | Disabled | ACS credentials not changed or disabled; unresolved |
+| AP Isolation | Enabled on 2.4 and 5 GHz | Enabled during review. On 31.05 the assistant asked for it to be off; no result recorded |
+| DoS Protection (ICMP, UDP, TCP-SYN) | Medium | Medium |
+| Router management | HTTPS on the default port, not 8443 | HTTPS on; HTTP and remote management off |
 
 ## Security Assessment
 
@@ -167,36 +168,21 @@ The port-forwarding rule for TCP/UDP port 8080 was unnecessary for the required 
 
 Removing it reduced the externally reachable attack surface.
 
-Without an active forwarding rule, unsolicited internet traffic would not be intentionally redirected through that rule to the Windows PC.
-
-This does not guarantee that the PC is unreachable through every possible route or mechanism; it removes the specific forwarding configuration that was investigated.
+Both statements depend on the removal, which [Case 006](../case-006-home-router-security-hardening/) leaves unconfirmed. Port 8080 is also not the port HMS showed on 31.05, so what the rule reached is open.
 
 ### Local Network Exposure
 
-The HMS remained available to devices within the local network, which was necessary for the television to access media.
+On 31.05 HMS placed no effective limit on devices inside the LAN:
 
-This introduced a separate security consideration: devices on the same LAN may be able to reach services hosted on the Windows PC.
-
-Potential risks include:
-
-- Unauthorized media access.
-- Access to the HTTP management interface.
-- Service enumeration.
-- Attempts to exploit vulnerabilities in the media server.
-- Access from compromised devices already connected to the LAN.
-- Abuse of insecure or unauthenticated media-sharing services.
-
-### DLNA / UPnP Security Limitations
-
-DLNA and related local media-sharing implementations are generally designed for convenience rather than strong security boundaries.
-
-Depending on the implementation, local media discovery and control may lack strong authentication or encryption.
-
-A compromised device or unauthorized LAN client could potentially discover and interact with media services.
-
-Disabling router UPnP reduces the risk of applications automatically creating external port mappings, but it does not prevent local devices from communicating with the media server.
+- `screenshot` A new device is added to the list and allowed automatically (step 4).
+- `screenshot` The list of allowed network connections was empty (section 1).
+- `screenshot` Besides the TV and the PC itself, three other Android devices were already listed (step 4).
+- `analysis` The server also started on the VirtualBox host-only address, so virtual machines on that network can reach it.
+- `screenshot` The media catalogs include a user folder with several subfolders, not one dedicated media directory. That window is not published because it shows folder and file names.
 
 ## Kaspersky and Router Management HTTPS
+
+_Carried over from the April write-up, not re-verified._
 
 A separate issue was encountered when accessing the TP-Link router's HTTPS management interface.
 
@@ -213,69 +199,21 @@ The proposed resolution was to add the local router management address to Kasper
 
 This was a router-management HTTPS issue and was not directly caused by DLNA streaming.
 
-## Router Management Access
-
-The router's management interface was accessed through HTTPS using its LAN address.
-
-The standard HTTPS endpoint was used without explicitly specifying port 8443.
-
-The investigation distinguished the router's own management interface from the HMS HTTP service on the Windows PC.
-
-These are separate services with different purposes and security implications.
-
-## Final Configuration and Actions
-
-| Setting | Final Action / Status |
-|---|---|
-| HMS media streaming | Retained for local network use |
-| DLNA / UPnP media functionality | Retained for local media sharing |
-| HMS Port Forwarding | Deleted |
-| External access to HMS | Not required |
-| Router UPnP | Disabled |
-| CWMP | Disabled |
-| AP Isolation | Enabled on both Wi-Fi bands |
-| DoS Protection | Medium |
-| Router management | Accessed through HTTPS |
-| Kaspersky router certificate warning | Trusted-address exception investigated |
-
 ## Outcome
 
-The investigation established that internet port forwarding was unnecessary for the intended local media-streaming scenario.
+- April: the forwarding rule for port 8080 was recorded as deleted and router UPnP as disabled. [Case 006](../case-006-home-router-security-hardening/) leaves both unconfirmed.
+- 31.05: HMS listened on 45397, was set to admit every new device and held the TV twice after the LAN subnet had changed. Whether a film could be sent after the proposed changes is not recorded.
 
-The unnecessary forwarding rule for port 8080 was deleted, while the local media-server functionality was intended to remain available to the television.
+## Open Questions
 
-The investigation also identified the distinction between reducing internet exposure and securing services against other devices already connected to the home network.
+- Do the router's Virtual Servers and UPnP pages match the April write-up? This settles the disagreement with [Case 006](../case-006-home-router-security-hardening/).
+- What listens on port 8080 on the PC? `netstat -ano` would show it, next to 45397.
+- What is the router's WAN address? TP-Link routers can change their own LAN subnet when it collides with the network on the WAN side, which would explain the switching. A private WAN address would also mean that the 8080 rule was reachable from outside only if the upstream device forwarded to it.
+- Did identifying the TV by IP address and deleting the stale entry make sending films work?
+- Does the TV keep working, with other devices shut out, once "Allow access for new devices" is cleared and the network list is filled?
 
-The case resulted in a more restrictive network configuration without requiring remote access to the HMS.
+## Sources
 
-## Lessons Learned
+- TP-Link Community, [Archer A64: auto changing LAN IP address](https://community.tp-link.com/en/home/forum/topic/680306) (community forum): the LAN subnet changes on a conflict with the WAN side.
 
-- Local DLNA media streaming does not require internet port forwarding.
-- Port forwarding is a router function, not a feature that an application must implement.
-- A service accessible inside the LAN may still represent a security risk even when it is not exposed to the internet.
-- Disabling router UPnP helps prevent automatic external port mappings but does not disable all local UPnP/DLNA functionality.
-- AP Isolation should not be treated as complete LAN segmentation.
-- Router security controls and application-level security controls address different threats.
-- Unnecessary Virtual Server rules should be removed.
-- Local services should only expose the interfaces and ports required for their intended functionality.
-- Remote access should be implemented deliberately rather than enabled by default.
-
-## Future Work
-
-- Review Windows Firewall rules associated with the HMS application.
-- Confirm which interfaces and ports the HMS service listens on.
-- Verify that local streaming continues to work after removing the port-forwarding rule.
-- Determine whether HMS provides authentication or access-control options.
-- Investigate whether media folders can be restricted to a dedicated directory.
-- Consider network segmentation for untrusted IoT and guest devices.
-- Review router isolation features and their limitations.
-- Periodically audit router Virtual Server rules.
-- Avoid exposing the HMS HTTP interface to the internet unless a secure remote-access requirement exists.
-
-## Conclusion
-
-This investigation focused on securing a Windows-based home media server without breaking local media streaming.
-
-The primary security improvement was removing unnecessary internet port forwarding while retaining local DLNA/UPnP functionality.
-
-The remaining risk was associated with access from devices already present on the local network, emphasizing that removing internet exposure is an important security improvement but does not replace local network access control.
+*Revision note: added the 31.05.2026 session with screenshots; corrected the HMS port and the LAN subnet; marked claims that Case 006 records as unconfirmed; removed general explanations, Lessons Learned, Future Work and Conclusion.*
