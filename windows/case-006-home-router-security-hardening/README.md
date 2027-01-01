@@ -8,7 +8,7 @@ This case documents a security review and configuration hardening investigation 
 
 The investigation focused on reducing unnecessary exposure of the router's management interface, reviewing wireless security settings, assessing UPnP and port forwarding, examining remote management features, and understanding the risks associated with devices accessible through the local network.
 
-The review also covered a Home Media Server configuration used for streaming video to a television and remote management of ASIC mining devices.
+The review also covered a Home Media Server configuration used for streaming video to a television and remote management of home devices.
 
 The router was partially hardened. Several security settings were changed successfully, while some configuration questions and potential risks remained unresolved.
 
@@ -38,7 +38,7 @@ The router was partially hardened. Several security settings were changed succes
 | Administrative access | HTTPS |
 | Local network | Private IPv4 LAN |
 | Wireless security | WPA2-PSK |
-| Connected devices | PCs, television, ASIC miners, smartphones |
+| Connected devices | PCs, television, smartphones, other devices with web interfaces |
 | Media server | Home Media Server (HMS) |
 
 All IP addresses and infrastructure identifiers have been anonymized.
@@ -215,22 +215,22 @@ The exact final state of the rule was not independently verified in the availabl
 
 ---
 
-## 7. Remote ASIC Management
+## 7. Remote Management of devices with web interfaces
 
-Several ASIC mining devices were accessible through their web interfaces on the local network.
+Several such devices were accessible through their web interfaces on the local network.
 
-The investigation identified a security concern: some miner interfaces were accessible through HTTP without authentication.
+The investigation identified a security concern: some device interfaces were accessible through HTTP without authentication.
 
 ### Risks
 
 - HTTP does not encrypt communication.
 - Unauthenticated management interfaces may permit unauthorized configuration changes.
 - A compromised local device could potentially interact with exposed management interfaces.
-- Exposing miner management ports through port forwarding would increase risk substantially.
+- Exposing device management ports through port forwarding would increase risk substantially.
 
 ### Remote access approach
 
-Direct internet exposure of miner web interfaces was rejected as an unsafe approach.
+Direct internet exposure of device web interfaces was rejected as an unsafe approach.
 
 A VPN-based remote access architecture was considered preferable.
 
@@ -245,7 +245,7 @@ Home Network
      |
      +---- Router
      |
-     +---- ASIC Management Interface
+     +---- Device Management Interface
 ```
 
 The VPN approach was not fully implemented as part of this case.
@@ -254,7 +254,7 @@ The VPN approach was not fully implemented as part of this case.
 
 Remote management through direct port forwarding was not adopted.
 
-The miners remained part of the local network security review.
+The devices remained part of the local network security review.
 
 ---
 
@@ -405,7 +405,7 @@ The review emphasized avoiding features that were not required for the current n
 | Port forwarding for HMS | Identified as unnecessary; final removal unconfirmed |
 | CWMP credentials | Unresolved |
 | Firmware | Router reported no update required |
-| Direct remote ASIC port exposure | Not adopted |
+| Direct remote Device port exposure | Not adopted |
 | VPN remote management | Planned, not implemented |
 
 ---
@@ -418,7 +418,7 @@ The review emphasized avoiding features that were not required for the current n
 4. UPnP introduces convenience but can create automatic port mappings that are difficult to audit.
 5. Port forwarding should be tied to an explicit requirement.
 6. Internal services should not be exposed to the internet merely because they function locally.
-7. Unauthenticated HTTP management interfaces on IoT or mining devices represent a local network risk.
+7. Unauthenticated HTTP management interfaces on IoT or other devices represent a local network risk.
 8. VPN-based remote access is preferable to exposing individual device management interfaces directly.
 9. Router firmware and ISP management features should be reviewed carefully.
 10. Security hardening must account for dependencies such as media streaming and ISP remote management.
@@ -446,8 +446,8 @@ The case demonstrated the importance of reviewing both router configuration and 
 - Investigate CWMP requirements with the ISP.
 - Review the router's firmware against official vendor information.
 - Implement secure remote access using a VPN.
-- Improve local network segmentation for IoT and mining devices.
-- Review miner web interface authentication and HTTP exposure.
+- Improve local network segmentation for IoT and other devices.
+- Review device web interface authentication and HTTP exposure.
 - Document the router's active port mappings.
 - Periodically repeat the configuration review.
 
