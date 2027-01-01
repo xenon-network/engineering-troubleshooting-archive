@@ -38,6 +38,7 @@ tested approaches, limitations, and lessons learned.
 | 010 | [Remote Access Solutions Under Network Restrictions](windows/case-010-remote-access-under-network-restrictions/) | Networking | Unresolved |
 | 011 | [DLNA Home Media Server Security and Network Exposure](windows/case-011-dlna-home-media-server-security/) | Networking | Partially resolved |
 | 012 | [Android USB Reverse Tethering (Windows 11 + Redmi 9)](windows/case-012-android-usb-reverse-tethering/) | Networking | Unresolved |
+| 013 | [Recreating Legion's Voice from Mass Effect for a Text-to-Speech Script](windows/case-013-legion-voice-recreation/) | Windows | Unresolved |
 
 ### Linux
 
